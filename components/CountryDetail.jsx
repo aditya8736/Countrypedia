@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
 import './CountryDetail.css'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTheme } from '../hooks/useTheme'
 import CountryDetailShimmer from './CountryDetailShimmer'
 
@@ -9,6 +9,7 @@ export default function CountryDetail() {
   const [isDark] = useTheme()
   const params = useParams()
   const { state } = useLocation()
+  const navigate = useNavigate()
   const countryName = params.country
 
   const [countryData, setCountryData] = useState(null)
@@ -55,12 +56,19 @@ export default function CountryDetail() {
     }
 
     fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Country request failed')
+        }
+        return res.json()
+      })
       .then(([data]) => {
+        if (!data) {
+          throw new Error('Country not found')
+        }
         updateCountryData(data)
       })
-      .catch((err) => {
-        console.log(err)
+      .catch(() => {
         setNotFound(true)
       })
   }, [countryName])
@@ -72,7 +80,7 @@ export default function CountryDetail() {
   return (
     <main className={`${isDark ? 'dark' : ''}`}>
       <div className="country-details-container">
-        <span className="back-button" onClick={() => history.back()}>
+        <span className="back-button" onClick={() => navigate(-1)}>
           <i className="fa-solid fa-arrow-left"></i>&nbsp; Back
         </span>
         {countryData === null ? (

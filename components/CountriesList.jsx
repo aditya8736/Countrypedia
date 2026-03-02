@@ -5,14 +5,27 @@ import CountriesListShimmer from "./CountriesListShimmer";
 
 export default function CountriesList({ query }) {
   const [countriesData, setCountriesData] = useState([]);
+  const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     fetch("https://restcountries.com/v3.1/all")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Countries request failed");
+        }
+        return res.json();
+      })
       .then((data) => {
         setCountriesData(data);
+      })
+      .catch(() => {
+        setHasError(true);
       });
   }, []);
+
+  if (hasError) {
+    return <div className="countries-container">Failed to load countries.</div>;
+  }
 
   if (!countriesData.length) {
     return <CountriesListShimmer />;

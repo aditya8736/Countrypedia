@@ -8,8 +8,8 @@ export default function Header() {
       <div className="header-content">
         <h2 className="title">
           <a href="/">
-          <i class="fa-solid fa-globe"></i> &nbsp;
-          CountriesPedia
+            <i className="fa-solid fa-globe"></i> &nbsp;
+            CountriesPedia
           </a>
         </h2>
         <p className="theme-changer" onClick={() => {
