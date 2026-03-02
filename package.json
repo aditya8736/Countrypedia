@@ -19,7 +19,6 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.10.0"
   },
-  "main": "countriesData.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aditya8736/Countrypedia.git"
