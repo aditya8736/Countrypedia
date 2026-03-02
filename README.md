@@ -1,1 +1,116 @@
 npm run build
+
+{
+"tld": [
+".in"
+],
+"cca2": "IN",
+"ccn3": "356",
+"cca3": "IND",
+"cioc": "IND",
+"independent": true,
+"status": "officially-assigned",
+"unMember": true,
+"idd": {
+"root": "+9",
+"suffixes": [
+"1"
+]
+},
+"capital": [
+"New Delhi"
+],
+"altSpellings": [
+"IN",
+"Bhārat",
+"Republic of India",
+"Bharat Ganrajya",
+"இந்தியா"
+],
+"region": "Asia",
+"subregion": "Southern Asia",
+"landlocked": false,
+"borders": [
+"BGD",
+"BTN",
+"MMR",
+"CHN",
+"NPL",
+"PAK"
+],
+"area": 3287263,
+"maps": {
+"googleMaps": "https://goo.gl/maps/WSk3fLwG4vtPQetp7",
+"openStreetMaps": "https://www.openstreetmap.org/relation/304716"
+},
+"population": 1417492000,
+"fifa": "IND",
+"car": {
+"signs": [
+"IND"
+],
+"side": "left"
+},
+"timezones": [
+"UTC+05:30"
+],
+"continents": [
+"Asia"
+],
+"flag": "🇮🇳",
+"name": {
+"common": "India",
+"official": "Republic of India",
+"nativeName": {
+"eng": {
+"official": "Republic of India",
+"common": "India"
+},
+"hin": {
+"official": "भारत गणराज्य",
+"common": "भारत"
+},
+"tam": {
+"official": "இந்தியக் குடியரசு",
+"common": "இந்தியா"
+}
+}
+},
+"currencies": {
+"INR": {
+"symbol": "₹",
+"name": "Indian rupee"
+}
+},
+"languages": {
+"eng": "English",
+"hin": "Hindi",
+"tam": "Tamil"
+},
+"latlng": [
+20,
+77
+],
+"demonyms": {
+"eng": {
+"f": "Indian",
+"m": "Indian"
+},
+"fra": {
+"f": "Indienne",
+"m": "Indien"
+}
+},
+"translations": {},
+"gini": {},
+"flags": {},
+"coatOfArms": {},
+"startOfWeek": "monday",
+"capitalInfo": {
+"latlng": [
+28.6,
+77.2
+]
+},
+"postalCode": {}
+},
