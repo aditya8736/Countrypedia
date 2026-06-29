@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-// import countriesData from '../countriesData'
 import CountryCard from "./CountryCard";
 import CountriesListShimmer from "./CountriesListShimmer";
 
@@ -7,37 +6,78 @@ export default function CountriesList({ query }) {
   const [countriesData, setCountriesData] = useState([]);
 
   useEffect(() => {
-    // fetch("https://restcountries.com/v3.1/all")
-    fetch("https://restcountries.com/v3.1/all?fields=name,flags,population,region,capital,languages,currencies,subregion")
-      .then((res) => res.json())
-      .then((data) => {
-        setCountriesData(data);
-      });
+    async function fetchAllCountries() {
+      try {
+        let allCountries = [];
+        let offset = 0;
+        let hasMore = true;
+
+        while (hasMore) {
+          const res = await fetch(
+            `https://api.restcountries.com/countries/v5?limit=100&offset=${offset}`,
+            {
+              headers: {
+                Authorization: "Bearer rc_live_ec7003aa0396448aace1383235ff4e5c",
+              },
+            }
+          );
+
+          const response = await res.json();
+
+          allCountries = [...allCountries, ...response.data.objects];
+
+          hasMore = response.data.meta.more;
+          offset += response.data.meta.limit;
+        }
+
+        setCountriesData(allCountries);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    fetchAllCountries();
   }, []);
+
+  // useEffect(() => {
+  //   fetch("https://api.restcountries.com/countries/v5?names.common=india", {
+  //     headers: {
+  //       Authorization: "Bearer rc_live_ec7003aa0396448aace1383235ff4e5c", // Replace with your real API key
+  //     },
+  //   })
+  //     .then((res) => res.json())
+  //     .then((response) => {
+  //       console.log("Meta:", response.data.meta);
+  //       console.log("Objects Length:", response.data.objects.length);
+  //       console.log("First Country:", response.data.objects[0].names.common);
+  //     })
+  //     .catch((err) => console.error(err));
+  // }, []);
 
   if (!countriesData.length) {
     return <CountriesListShimmer />;
   }
 
-  // Filter countries by query and then sort them alphabetically by name (A to Z)
   const filteredAndSortedCountries = countriesData
     .filter(
       (country) =>
-        country.name.common.toLowerCase().includes(query) ||
-        country.region.toLowerCase().includes(query)
+        country.names.common.toLowerCase().includes(query.toLowerCase()) ||
+        country.region.toLowerCase().includes(query.toLowerCase())
     )
-    .sort((a, b) => a.name.common.localeCompare(b.name.common));
+    .sort((a, b) =>
+      a.names.common.localeCompare(b.names.common)
+    );
 
   return (
     <div className="countries-container">
       {filteredAndSortedCountries.map((country) => (
         <CountryCard
-          key={country.name.common}
-          name={country.name.common}
-          flag={country.flags.svg}
+          key={country.uuid}
+          name={country.names.common}
+          flag={country.flag.url_svg}
           population={country.population}
           region={country.region}
-          capital={country.capital?.[0]}
+          capital={country.capitals?.[0]?.name}
           data={country}
         />
       ))}
