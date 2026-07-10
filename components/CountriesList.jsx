@@ -17,7 +17,7 @@ export default function CountriesList({ query }) {
             `https://api.restcountries.com/countries/v5?limit=100&offset=${offset}`,
             {
               headers: {
-                Authorization: "Bearer rc_live_ec7003aa0396448aace1383235ff4e5c",
+                Authorization: "Bearer rc_live_804674545f064961922a58d3ea8377be",
               },
             }
           );

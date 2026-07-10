@@ -1,6 +1,6 @@
 const API_URL = "https://api.restcountries.com/countries/v5";
 
-const API_KEY = "rc_live_ec7003aa0396448aace1383235ff4e5c";
+const API_KEY = "rc_live_804674545f064961922a58d3ea8377be";
 
 export async function fetchCountries(limit = 100, offset = 0) {
   const response = await fetch(
