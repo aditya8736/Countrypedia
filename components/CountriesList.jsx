@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import CountryCard from "./CountryCard";
 import CountriesListShimmer from "./CountriesListShimmer";
-import OldCountriesData from "../OldCountriesData";
 
 
 export default function CountriesList({ query }) {
